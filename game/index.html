@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Ember Clash — a two-player fighting game</title>
+<style>
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: #0d0716;
+    height: 100%;
+    font-family: Arial, Helvetica, sans-serif;
+  }
+  body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    overflow: hidden;
+  }
+  #wrap {
+    /* Canvas muat di viewport tanpa scrollbar: lebar dibatasi rasio 16:9
+       terhadap tinggi viewport dikurangi ruang teks bantuan. */
+    width: min(1280px, 100vw, calc((100vh - 70px) * 16 / 9));
+    text-align: center;
+  }
+  canvas {
+    width: 100%;
+    height: auto;
+    display: block;
+    background: #1b1035;
+    image-rendering: auto;
+  }
+  #help {
+    color: #bbbbbb;
+    font-size: 14px;
+    padding: 10px 16px 14px;
+    line-height: 1.6;
+  }
+  #help b { color: #ffc233; }
+</style>
+</head>
+<body>
+<div id="wrap">
+  <canvas id="game" width="1280" height="720"></canvas>
+  <noscript><p style="color:#fff">Ember Clash needs JavaScript to run.</p></noscript>
+  <div id="help">
+    <b>P1</b> — A/D move · W jump · S block · F light · G heavy · F+G special &nbsp;&nbsp;|&nbsp;&nbsp;
+    <b>P2</b> — Arrow keys · K light · L heavy · K+L special &nbsp;&nbsp;|&nbsp;&nbsp;
+    Double-tap forward to dash · Best of 3 rounds · First to 2 round wins
+  </div>
+</div>
+<script src="src/config.js"></script>
+<script src="src/random.js"></script>
+<script src="src/input.js"></script>
+<script src="src/audio.js"></script>
+<script src="src/fighter.js"></script>
+<script src="src/ai.js"></script>
+<script src="src/world.js"></script>
+<script src="src/render.js"></script>
+<script src="src/shots.js"></script>
+<script src="src/main.js"></script>
+</body>
+</html>
